@@ -1,5 +1,5 @@
 %% s01_planta.m  -  Análisis de la planta A LAZO ABIERTO (sin controlador)
-% Ojo (criterio de la cátedra): acá NO se cierra el lazo. Solo se estudia G(s).
+% Solo se estudia G(s), sin cerrar el lazo.
 close all; pkg load control;
 P = parametros();
 G = P.G;

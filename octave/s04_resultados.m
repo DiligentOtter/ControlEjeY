@@ -59,7 +59,7 @@ t = linspace(0, 10e-3, 20001)';
 uS = A*step(U_PD, t);  uR = lsim(U_PD, E.v_imp*t, t);
 printf('\n=== 8.3 Accion de control del PD (modelo lineal) ===\n');
 printf('Escalon %.0f um : u pico = %.1f V (teorico Kp*N*A = %.1f V), driver +-%d V\n', A*1e6, max(abs(uS)), D.Kp*D.N*A, P.Vmax);
-printf('Rampa 200mm/s: u pico = %.1f V, u regimen = %.1f V -> dentro de +-%d V\n', max(abs(uR)), uR(end), P.Vmax);
+printf('Rampa 200mm/s: u pico = %.1f V, u regimen = %.1f V (el pico supera los +-%d V del driver)\n', max(abs(uR)), uR(end), P.Vmax);
 printf('Escalon maximo sin saturar: %.3f mm\n', P.Vmax/(D.Kp*D.N)*1e3);
 f = figure('visible','off');
 subplot(2,1,1); plot(t*1e3, uS, 'r', 'linewidth', 1.5); grid on; hold on; plot([0 10], P.Vmax*[1 1], 'k--', [0 10], -P.Vmax*[1 1], 'k--');
