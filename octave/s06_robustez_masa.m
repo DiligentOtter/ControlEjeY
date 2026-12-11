@@ -5,6 +5,7 @@ masas = [0.8 1.0 1.3];  col = {'b', 'k', 'r'};
 A = 1e-3; sn = {'NO', 'SI'};
 t  = linspace(0, 20e-3, 8001)';
 tr = linspace(0, 1, 100001)';   % 1 s: la cola del dipolo (tau = 127 ms) tiene que extinguirse
+tb = linspace(0, 0.5, 50001)';  % barrido: con masas grandes el pico llega despues de 20 ms
 
 printf('\n=== 9. Robustez ante cambio de masa (PD fijo: cero en %.2f, Kp = %.0f V/m) ===\n', -P.a1, D.Kp);
 printf(' m [kg]  polo planta  Kv [1/s]  polos LC                    Mp [%%]  ts [ms]  e_rampa [mm]  cumple\n');
@@ -44,8 +45,8 @@ end
 % ---------- Barrido: hasta que masa se sigue cumpliendo? ----------
 mm = 0.5:0.01:3.0; Mp = zeros(size(mm)); ts = Mp;
 for i = 1:numel(mm)
-  Pm = parametros(mm(i)); y = A*step(feedback(D.C_PD*Pm.G, 1), t);
-  M = metricas(t, y, A); Mp(i) = M.Mp; ts(i) = M.ts;
+  Pm = parametros(mm(i)); y = A*step(feedback(D.C_PD*Pm.G, 1), tb);
+  M = metricas(tb, y, A); Mp(i) = M.Mp; ts(i) = M.ts;
 end
 ok = (Mp <= E.Mp_max) & (ts <= E.ts_max);
 printf('\nBarrido de masa 0,5 a 3,0 kg: cumple todas las especificaciones para m entre %.2f y %.2f kg\n', ...

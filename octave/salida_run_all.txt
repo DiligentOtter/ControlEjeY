@@ -81,7 +81,7 @@ Teorico v/Kv: P = 101.697 mm | PD = 0.400 mm
 
 === 8.3 Accion de control del PD (modelo lineal) ===
 Escalon 10 um : u pico = 19.4 V (teorico Kp*N*A = 19.4 V), driver +-24 V
-Rampa 200mm/s: u pico = 80.3 V, u regimen = 1.9 V -> dentro de +-24 V
+Rampa 200mm/s: u pico = 80.3 V, u regimen = 1.9 V (el pico supera los +-24 V del driver)
 Escalon maximo sin saturar: 0.012 mm
 
 ################ s05_no_linealidades ################
