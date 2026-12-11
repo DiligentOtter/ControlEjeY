@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 360" width="1180" height="360" role="img" aria-label="Diagrama de bloques interno de la planta: Va entra a la suma, pasa por 1/(La s + Ra), Kt y 1/(Jeq s + B) hasta Ω, luego 1/s, Θ y r hasta x; la fem Ke realimenta Ω a la suma con signo menos">
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L14,5 L0,10 z" fill="#2b2b2b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="360" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#2b2b2b">
+    <!-- Camino directo -->
+    <text x="52" y="150" font-size="32" font-style="italic" text-anchor="middle" dominant-baseline="central">Va</text>
+    <line x1="78" y1="150" x2="94" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="87" y="126" font-size="28" text-anchor="middle">+</text>
+
+    <circle cx="120" cy="150" r="27" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="120" y="150" font-size="34" text-anchor="middle" dominant-baseline="central">Σ</text>
+
+    <line x1="147" y1="150" x2="170" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="170" y="122" width="190" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="265" y="150" font-size="26" text-anchor="middle" dominant-baseline="central">1/(La·s + Ra)</text>
+
+    <line x1="360" y1="150" x2="410" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="385" y="128" font-size="27" font-style="italic" text-anchor="middle">I</text>
+
+    <rect x="410" y="122" width="80" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="450" y="150" font-size="29" text-anchor="middle" dominant-baseline="central">Kt</text>
+
+    <line x1="490" y1="150" x2="540" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="515" y="128" font-size="27" font-style="italic" text-anchor="middle">Tm</text>
+
+    <rect x="540" y="122" width="190" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="635" y="150" font-size="26" text-anchor="middle" dominant-baseline="central">1/(Jeq·s + B)</text>
+
+    <line x1="730" y1="150" x2="795" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <circle cx="762" cy="150" r="5.5" fill="#2b2b2b"/>
+    <text x="762" y="126" font-size="30" font-style="italic" text-anchor="middle">Ω</text>
+
+    <rect x="795" y="122" width="80" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="835" y="150" font-size="29" text-anchor="middle" dominant-baseline="central">1/s</text>
+
+    <line x1="875" y1="150" x2="935" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="905" y="126" font-size="30" font-style="italic" text-anchor="middle">Θ</text>
+
+    <rect x="935" y="122" width="60" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="965" y="150" font-size="29" font-style="italic" text-anchor="middle" dominant-baseline="central">r</text>
+
+    <line x1="995" y1="150" x2="1095" y2="150" stroke="#2b2b2b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="1118" y="150" font-size="32" font-style="italic" text-anchor="middle" dominant-baseline="central">x</text>
+
+    <!-- Realimentación de la fem: Ω -> Ke -> (-) Σ -->
+    <path d="M762,150 V270 H438" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="330" y="242" width="100" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+    <text x="380" y="270" font-size="29" text-anchor="middle" dominant-baseline="central">Ke</text>
+    <path d="M330,270 H120 V185" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="97" y="228" font-size="30" text-anchor="middle">−</text>
+  </g>
+</svg>

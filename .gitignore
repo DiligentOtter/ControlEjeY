@@ -1,0 +1,12 @@
+*.asv
+*~
+octave-workspace
+*.pdf.tmp
+
+# Local agent instructions (not shared)
+AGENTS.md
+.atl/
+
+# Documento de referencia del modelo (material de trabajo, no va al repo)
+TFI Control I modelo del eje Y de la impresora 3D(1).md
+*.TFI.SCI*.pdf

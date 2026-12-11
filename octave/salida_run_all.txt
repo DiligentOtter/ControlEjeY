@@ -1,0 +1,124 @@
+
+################ s01_planta ################
+
+=== 4. Modelo de la planta ===
+r = 6.366 mm | Jeq = 4.183e-05 kg m^2 (rotor 3.1 %, cama 96.9 %)
+G(s) = X(s)/Va(s) = 1.015 / [ s (s + 7.87) ]   [m/V]
+
+=== 5.1 Estabilidad absoluta (polos de G, con pole()) ===
+  -7.8665        0
+Un polo en el origen (integrador) y uno real en -7.87 -> marginalmente estable a LA:
+ante una tension constante la posicion crece sin limite (rampa), no es inestable por polos en SPD.
+
+=== 5.2 Tipo y polos dominantes ===
+Tipo 1 (un polo en s = 0).
+Polo dominante: s = 0 (el mas cercano al eje imaginario).
+Segundo polo: s = -7.87 -> tau_m = 127 ms (constante de tiempo electromecanica)
+  Ojo: no es un polo rapido frente a ts = 10 ms; la planta se comporta casi como doble integrador.
+
+=== 5.3 Respuesta temporal a lazo abierto (Va = 24 V) ===
+Velocidad final = 3096 mm/s ; aceleracion inicial = 24 m/s^2
+Alcanza el 98 % de la velocidad en 4*tau = 508 ms
+
+=== 5.4 Comparacion con la A1 (no es una verificacion del modelo) ===
+A1 (fabricante): v max 500 mm/s, a max 10 m/s^2.
+Modelo a 24 V: v final 3096 mm/s (6.2 x la ficha), a inicial 24 m/s^2 (2.4 x la A1)
+Ojo: la v final depende de b_c (estimacion sin validar). Con b_c = 0 daria 6945 mm/s,
+  que coincide con la velocidad en vacio del motor (~6,9 m/s). No es una verificacion.
+=> las velocidades y aceleraciones reales las limita el firmware (planificador de
+   trayectoria); al motor lo limita la corriente (informe 4.1).
+
+################ s02_diseno_P ################
+
+=== 7.1 Controlador P: lugar de raices de Kp*G(s) ===
+Punto de ruptura sobre el eje real: s = -3.9
+Ganancia en el punto de ruptura (condicion de modulo): Kp = |s(s+a1)|/b0 = 15.2 V/m
+Para Kp mayor los polos se vuelven complejos -> aparece sobrepaso.
+=> Mejor P sin sobrepaso: Kp = 15 V/m (0.015 V/mm)
+  Kv = 1.97 1/s  -> error a 200 mm/s = 101.70 mm (espec. <= 0.5 mm)
+  ts(2%) = 1482.2 ms (espec. <= 10 ms)
+  Con Kp = 3101 V/m (Kv = 400): zeta = 0.07, Mp = 80.2 % (espec. <= 1 %)
+=> Ningun valor de Kp cumple a la vez Mp <= 1 %, ts <= 10 ms y Kv >= 400. Hace falta un PD.
+
+################ s03_diseno_PD ################
+
+=== 7.2 PD por cancelacion de polos ===
+C(s) = Kp (1 + Td s) / (1 + Td s / N)
+Td = 1/7.87 = 127.121 ms -> cero en s = -7.87 (cancela el polo de la planta)
+Con la cancelacion (PD ideal): L(s) = Kp*b0/a1 / s = Kv / s
+  Lazo cerrado de 1er orden: polo en s = -Kv -> Mp = 0 % por construccion
+  ts(2%) = 4/Kv ; error de rampa = v/Kv
+Condiciones: Kv >= 400 (por ts) y Kv >= 400 (por error de rampa)
+Se elige Kv = 500 1/s (25 % de margen) -> Kp = Kv*a1/b0 = 3876 V/m = 3.9 V/mm
+Kd = Kp*Td = 492.8 V s/m
+Filtro derivativo: N = 500 -> polo en s = -3933 (7.9 veces Kv)
+
+L(s) con el PD real (cancelacion hecha):
+
+Transfer function 'L' from input 'u1' to output ...
+
+       1.967e+06  
+ y1:  ------------
+      s^2 + 3933 s
+
+Continuous-time model.
+Polos de lazo cerrado con el PD real (pole de feedback):
+  -3345.40   -587.86
+Ambos reales -> sin sobrepaso. El polo dominante (-588) queda cerca de -Kv = -500;
+el otro (-3345) lo introduce el filtro y es ~6 veces mas rapido.
+
+################ s04_resultados ################
+
+=== 8.1 Escalon de 10 um (lineal) ===
+              Mp [%]   ts(2%) [ms]   tr [ms]
+Mejor P        0.00     1483.50     853.50
+PD             0.00        6.98       3.84
+Espec.            1   <=     10
+
+=== 8.2 Rampa de 200 mm/s ===
+Error de seguimiento en regimen: P = 101.504 mm | PD = 0.400 mm | espec. <= 0.5 mm
+Teorico v/Kv: P = 101.697 mm | PD = 0.400 mm
+
+=== 8.3 Accion de control del PD (modelo lineal) ===
+Escalon 10 um : u pico = 19.4 V (teorico Kp*N*A = 19.4 V), driver +-24 V
+Rampa 200mm/s: u pico = 80.3 V, u regimen = 1.9 V -> dentro de +-24 V
+Escalon maximo sin saturar: 0.012 mm
+
+################ s05_no_linealidades ################
+
+=== 8.4 Escalon de 10 mm con saturacion del driver ===
+                     Mp [%]  ts [ms]  |u| max [V]
+PD lineal (ideal)     0.00     6.97     19382.3
+PD saturado           0.00   500.28       24.00
+Mejor P saturado      0.00      NaN        0.15
+Limite fisico: a 24 V la cama no supera 3096 mm/s -> 10 mm llevan al menos 3 ms
+
+=== 8.5 Perfil trapezoidal (20 mm, 200 mm/s, 10 m/s^2) ===
+Error maximo de seguimiento: P = 19.999 mm | PD = 0.696 mm (espec. 0.5 mm)
+  PD solo con saturacion (sin friccion seca): error max = 0.399 mm, |u| max = 11.3 V
+Sobrepaso al llegar: P = 0.0000 mm | PD = 0.0000 mm
+Error final por friccion seca (PD): 342.52 um (cota teorica (r*Fc+TF)*Ra/(Kt*Kp) = 552.27 um)
+|u| max: P = 0.3 V | PD = 13.4 V (no satura)
+
+################ s06_robustez_masa ################
+
+=== 9. Robustez ante cambio de masa (PD fijo: cero en -7.87, Kp = 3876 V/m) ===
+ m [kg]  polo planta  Kv [1/s]  polos LC                    Mp [%]  ts [ms]  e_rampa [mm]  cumple
+  0.8       -9.76       500       -3161      -774        -8      0.00    5.62     0.400      SI
+  1.0       -7.87       500       -3345      -588        -8      0.00    6.99     0.400      SI
+  1.3       -6.09       500       -3498      -434        -8      0.39    8.88     0.400      SI
+Pico transitorio del error de rampa (dipolo): 0.400 0.400 0.507  mm  (m = 0,8 / 1,0 / 1,3 kg)
+
+Al cambiar m la cancelacion deja de ser exacta: el cero queda en -7.87 y el polo se mueve.
+Aparece un par polo-cero cercano (dipolo) que agrega una "cola" lenta en la respuesta.
+
+Barrido de masa 0,5 a 3,0 kg: cumple todas las especificaciones para m entre 0.50 y 1.48 kg
+Kv no depende de la masa (Kv = Kp*r*Kt/(Ra*B + Kt*Ke)) -> el error de rampa es el mismo para cualquier m.
+
+################ s07_perturbacion ################
+
+=== 9.2 Perturbacion: fuerza de 5 N durante 20 ms ===
+Desplazamiento maximo: P = 9060.5 um | PD = 174.4 um
+Error mientras dura la fuerza (teorico F*r*Ra/(Kt*Kp)): P = 313149.8 um | PD = 1231.7 um
+Al cesar la fuerza la cama vuelve a x = 0 (error final = 1.99 um)
+Referencia: altura de capa tipica 200 um, ancho de linea 420 um, micropaso 12,5 um
